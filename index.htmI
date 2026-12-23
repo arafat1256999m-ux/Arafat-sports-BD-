@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arafat Sports BD - Official App & Download</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Arial, sans-serif;
+      background: #0b1a28;
+      color: #fff;
+      min-height: 100vh;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .wrap {
+      width: 100%;
+      max-width: 440px;
+    }
+    .card {
+      background: #13293d;
+      border: 1px solid rgba(255, 210, 0, 0.3);
+      border-radius: 16px;
+      padding: 24px 20px;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+      margin-bottom: 16px;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(255, 210, 0, 0.15);
+      color: #ffd200;
+      font-size: 0.8rem;
+      font-weight: bold;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 { color: #ffd200; font-size: 1.9rem; margin-bottom: 8px; }
+    p.desc { color: #d6e4f0; font-size: 0.92rem; line-height: 1.45; margin-bottom: 18px; }
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 8px;
+      font-size: 1.05rem;
+      font-weight: bold;
+      cursor: pointer;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+    .btn-download { background: #00c853; color: #fff; }
+    .btn-download:hover { background: #00a844; }
+    .btn-secondary {
+      background: #1d3c57;
+      color: #ffd200;
+      margin-top: 10px;
+      font-size: 0.95rem;
+    }
+    .note { margin-top: 12px; font-size: 0.78rem; color: #9bb3c7; }
+
+    /* In-page App Preview */
+    .app-box {
+      display: none;
+      background: #102233;
+      border: 1px solid #294966;
+      border-radius: 16px;
+      padding: 16px;
+      text-align: left;
+    }
+    .app-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #294966;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+    .app-header h2 { font-size: 1.1rem; color: #ffd200; }
+    .pill {
+      background: #1b3b55;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      color: #fff;
+    }
+    .mini-card {
+      background: #173047;
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #777;
+      margin-right: 6px;
+    }
+    .dot.red { background: #ff3b30; box-shadow: 0 0 8px #ff3b30; }
+    input {
+      width: 100%;
+      padding: 9px 10px;
+      border-radius: 6px;
+      border: 1px solid #355978;
+      background: #0b1a28;
+      color: #fff;
+      margin-top: 6px;
+      margin-bottom: 8px;
+    }
+    .btn-sm {
+      padding: 8px 12px;
+      border: none;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+      background: #ffd200;
+      color: #0b1a28;
+      font-size: 0.85rem;
+    }
+    .btn-sm:disabled { background: #ff3b30; color: #fff; cursor: default; }
+    .rules { font-size: 0.8rem; color: #c7d9e8; line-height: 1.45; margin-top: 6px; }
+    .copy-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #0b1a28;
+      padding: 8px 10px;
+      border-radius: 6px;
+      margin-top: 8px;
+      font-size: 0.82rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- Landing & Direct APK Download Card -->
+    <div class="card">
+      <div class="badge">Lone Wolf 1v1 • Android APK</div>
+      <h1>Arafat Sports BD</h1>
+      <p class="desc">Download the official Android app to join 1v1 Lone Wolf matches, get Room ID/Password 8–9 mins before start, and withdraw winnings.</p>
+
+      <!-- Place arafat_sports_bd.apk in the same folder as index.html -->
+      <a href="arafat_sports_bd.apk" download="Arafat_Sports_BD.apk" class="btn btn-download">
+        Download Now (APK)
+      </a>
+      <button class="btn btn-secondary" onclick="toggleApp()">
+        Open Web App Preview
+      </button>
+
+      <div class="note">
+        Keep <b>arafat_sports_bd.apk</b> in the same folder as this file.<br>
+        After downloading, allow "Install from unknown sources" if Android asks.
+      </div>
+    </div>
+
+    <!-- Built-in Arafat Sports BD App Preview -->
+    <div class="app-box" id="appBox">
+      <div class="app-header">
+        <h2>Arafat Sports BD</h2>
+        <span class="pill">Balance: <b id="balance">10</b> BDT</span>
+      </div>
+
+      <!-- Login View -->
+      <div id="loginView" class="mini-card">
+        <strong>Login (Phone & 6-Digit Password)</strong>
+        <input type="tel" id="phone" placeholder="Phone Number">
+        <input type="password" id="pass" maxlength="6" placeholder="6-Digit Password">
+        <button class="btn btn-download" style="padding:10px;font-size:0.95rem;" onclick="login()">Continue</button>
+      </div>
+
+      <!-- Lobby View -->
+      <div id="lobbyView" style="display:none;">
+        <!-- 7-Step Bonus -->
+        <div class="mini-card">
+          <div class="row">
+            <div>
+              <strong>7-Step Bonus Tracker</strong><br>
+              <small style="color:#9bb3c7;">Stage: <span id="step">0</span> / 7 (10 BDT at 7)</small>
+            </div>
+            <button class="btn-sm" onclick="nextStep()">Play Step</button>
+          </div>
+        </div>
+
+        <!-- 1v1 Match Card -->
+        <div class="mini-card">
+          <div class="row">
+            <div>
+              <span class="dot" id="statusDot"></span><strong>Lone Wolf 1v1</strong><br>
+              <small style="color:#9bb3c7;">Entry: 10 BDT • Starts in 09:00</small>
+            </div>
+            <button class="btn-sm" id="joinBtn" onclick="openJoin()">JOIN</button>
+          </div>
+
+          <div class="rules">
+            1. Minimum Level 10 required.<br>
+            2. Sniper rifles prohibited.<br>
+            3. Hacks/mods = instant kick, zero prize.
+          </div>
+
+          <div id="joinForm" style="display:none;margin-top:8px;">
+            <input type="text" id="uid" placeholder="Free Fire UID">
+            <input type="text" id="ign" placeholder="Free Fire IGN">
+            <button class="btn-sm" onclick="confirmJoin()">Confirm Join (10 BDT)</button>
+          </div>
+
+          <div id="roomBox" class="copy-box" style="display:none;">
+            <span>ID: <b id="roomIdText">98451230</b> | Pass: <b>1122</b></span>
+            <button class="btn-sm" onclick="copyRoom()">Copy</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let balance = 10;
+    let step = 0;
+
+    function toggleApp() {
+      const box = document.getElementById('appBox');
+      box.style.display = box.style.display === 'block' ? 'none' : 'block';
+    }
+
+    function login() {
+      document.getElementById('loginView').style.display = 'none';
+      document.getElementById('lobbyView').style.display = 'block';
+    }
+
+    function nextStep() {
+      step = (step + 1) % 8;
+      if (step === 7) {
+        balance += 10;
+        document.getElementById('balance').textContent = balance;
+        alert('Stage 7 complete! +10 BDT bonus added.');
+      }
+      document.getElementById('step').textContent = step;
+    }
+
+    function openJoin() {
+      document.getElementById('joinForm').style.display = 'block';
+    }
+
+    function confirmJoin() {
+      if (balance < 10) {
+        alert('Not enough balance!');
+        return;
+      }
+      balance -= 10;
+      document.getElementById('balance').textContent = balance;
+      document.getElementById('joinForm').style.display = 'none';
+      document.getElementById('statusDot').classList.add('red');
+      const btn = document.getElementById('joinBtn');
+      btn.textContent = 'JOINED';
+      btn.disabled = true;
+      document.getElementById('roomBox').style.display = 'flex';
+    }
+
+    function copyRoom() {
+      const text = 'Room ID: 98451230 | Pass: 1122';
+      navigator.clipboard?.writeText(text);
+      alert('Copied: ' + text);
+    }
+  </script>
+</body>
+</html>
